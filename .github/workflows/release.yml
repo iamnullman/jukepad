@@ -1,0 +1,31 @@
+name: Release
+
+# Runs when the notes of a new version are added. The tag is made last, so it only exists if everything passed.
+on:
+  push:
+    branches: [main]
+    paths: ["changelog/*.md"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: ./gradlew build -Pmc=26.3
+      - run: ./gradlew build -Pmc=26.4.1
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
+          gh release create "v$version" build/*/libs/*-"$version".jar --target "$GITHUB_SHA" --title "JukePad $version" --notes-file "changelog/$version.md"
