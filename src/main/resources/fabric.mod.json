@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "jukepad",
+  "version": "${version}",
+  "name": "JukePad",
+  "description": "A soundpad for Simple Voice Chat. Play sounds with a click or a key, download them from a link, and send Spotify live.",
+  "authors": ["NullMan"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/jukepad/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.nullman.jukepad.JukePad"],
+    "modmenu": ["dev.nullman.jukepad.mc.ModMenuEntry"],
+    "voicechat": ["dev.nullman.jukepad.voice.VoicePlugin"]
+  },
+  "mixins": ["jukepad.mixins.json"],
+  "accessWidener": "jukepad.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "${minecraft_range}",
+    "fabric-api": "*",
+    "voicechat": ">=2.6.25",
+    "java": ">=25"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
