@@ -1,0 +1,6 @@
+JukePad itself is under the MIT License. These parts keep their own licences:
+
+Geist typeface    SIL Open Font License 1.1, see Geist-OFL.txt
+Lucide icons      ISC License, see Lucide-LICENSE.txt
+JLayer            LGPL 2.1, included as a separate, unmodified library
+                  https://github.com/libgdx/jlayer-gdx

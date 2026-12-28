@@ -97,6 +97,6 @@ The menu can be drawn without starting the game, which is how the pictures above
 
 ## Licence
 
-Copyright (c) 2026 NullMan. All rights reserved, see [LICENSE](LICENSE).
+[MIT](LICENSE)
 
 JukePad uses the [Geist](https://github.com/vercel/geist-font) typeface (OFL 1.1), [Lucide](https://lucide.dev) icons (ISC) and [JLayer](https://github.com/libgdx/jlayer-gdx) (LGPL 2.1). It is not affiliated with Mojang, Spotify or YouTube.

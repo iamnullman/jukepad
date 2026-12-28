@@ -97,6 +97,6 @@ Menünün harflerini ve simgelerini `tools/Assets.java` çizer.
 
 ## Lisans
 
-Copyright (c) 2026 NullMan. Tüm hakları saklıdır, bkz. [LICENSE](LICENSE).
+[MIT](LICENSE)
 
 JukePad'de [Geist](https://github.com/vercel/geist-font) yazı tipi (OFL 1.1), [Lucide](https://lucide.dev) simgeleri (ISC) ve [JLayer](https://github.com/libgdx/jlayer-gdx) (LGPL 2.1) kullanılır. Mojang, Spotify ve YouTube ile bir bağı yoktur.

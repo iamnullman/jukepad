@@ -5,7 +5,7 @@
   "name": "JukePad",
   "description": "A soundpad for Simple Voice Chat. Play sounds with a click or a key, download them from a link, and send Spotify live.",
   "authors": ["NullMan"],
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "icon": "assets/jukepad/icon.png",
   "environment": "client",
   "entrypoints": {
