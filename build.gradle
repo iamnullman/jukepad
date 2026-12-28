@@ -1,0 +1,92 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+def mc = project.property('mc').toString()
+def compat = mc.startsWith('26.3') ? '26.3' : '26.4'
+def mcRange = compat == '26.3' ? '>=26.3 <26.4' : '>=26.4 <26.5'
+
+version = project.mod_version
+group = project.maven_group
+layout.buildDirectory = file("build/${mc}")
+
+base {
+    archivesName = "${project.archives_base_name}-mc${mc}"
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.terraformersmc.com/releases/' } }
+        filter { includeGroup 'com.terraformersmc' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.maxhenkel.de/repository/public' } }
+        filter { includeGroup 'de.maxhenkel.voicechat' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+sourceSets {
+    main {
+        java.srcDir "src/mc${compat}/java"
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/jukepad.accesswidener')
+    runs {
+        client {
+            programArgs "--width", "1280", "--height", "720", "--username", "JukePad"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.property("fabric_api_${mc}")}"
+
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api}"
+    localRuntime "maven.modrinth:simple-voice-chat:fabric-${project.property("voicechat_${mc}")}"
+    compileOnly "com.terraformersmc:modmenu:${project.property("modmenu_${compat}")}"
+
+    include(implementation('com.badlogicgames.jlayer:jlayer:1.0.1-gdx'))
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    def values = [version: project.version, minecraft_range: mcRange, loader_version: project.loader_version]
+    inputs.properties(values)
+    filesMatching('fabric.mod.json') {
+        expand(values)
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    // Pictures of the menu for a look without starting the game: gradlew test -Ppreview=<folder>
+    if (project.hasProperty('preview')) {
+        systemProperty 'jukepad.preview', project.property('preview')
+        outputs.upToDateWhen { false }
+    }
+}
+
+jar {
+    from('LICENSE')
+    from('licenses') { into 'licenses' }
+}
