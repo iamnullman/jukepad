@@ -14,6 +14,7 @@ import dev.nullman.jukepad.compat.BaseScreen;
 import dev.nullman.jukepad.ui.Panel;
 import dev.nullman.jukepad.ui.Shortcut;
 import dev.nullman.jukepad.ui.Texts;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
@@ -29,10 +30,18 @@ public final class PanelScreen extends BaseScreen implements Panel.Host {
 
     private final @Nullable Screen parent;
     private final Panel panel = new Panel(JukePad.core(), this);
+    /** The key that opened the menu may still be held; its letter must not land in the search box. */
+    private boolean opening = true;
 
     public PanelScreen(@Nullable Screen parent) {
         super(Component.translatable("key.jukepad.menu"));
         this.parent = parent;
+    }
+
+    @Override
+    protected void init() {
+        // The game only passes typed text on after it was asked to, and stops by itself when the screen changes.
+        minecraft.textInputManager().startTextInput(this);
     }
 
     @Override
@@ -93,7 +102,9 @@ public final class PanelScreen extends BaseScreen implements Panel.Host {
 
     @Override
     public boolean charTyped(CharacterEvent event) {
-        return panel.type(event.codepointAsString());
+        InputConstants.Key menu = KeyMappingHelper.getBoundKeyOf(JukePad.keys().getFirst());
+        opening = opening && menu.getType() == InputConstants.Type.KEYBOARD && InputConstants.isKeyDown(menu.getValue());
+        return opening || panel.type(event.codepointAsString());
     }
 
     @Override
